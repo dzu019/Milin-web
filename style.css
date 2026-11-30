@@ -23,7 +23,6 @@
     box-sizing: border-box;
     outline: none;
     -webkit-tap-highlight-color: transparent;
-    -webkit-user-select: none;
     user-select: none;
 }
 
@@ -44,14 +43,6 @@ html, body {
     font-family: 'JetBrains Mono', monospace;
 }
 
-.svg-filters {
-    position: absolute;
-    width: 0;
-    height: 0;
-    pointer-events: none;
-}
-
-/* Video Background & Grading */
 .fixed-bg-container {
     position: fixed;
     inset: -6%;
@@ -70,6 +61,7 @@ html, body {
     display: block;
     filter: brightness(0.62) contrast(1.14) saturate(1.18);
     transform: scale(1.04);
+    transition: filter 0.4s ease;
 }
 
 .video-color-grade,
@@ -89,7 +81,6 @@ html, body {
     z-index: 2;
 }
 
-/* Particles & Click Sparks */
 .particles {
     position: fixed;
     inset: 0;
@@ -132,7 +123,6 @@ html, body {
     100% { transform: scale(1.45) translateY(-38px); opacity: 0; }
 }
 
-/* Layout Wrapper & Top Bar */
 .bento-wrapper {
     position: relative;
     z-index: 3;
@@ -179,7 +169,6 @@ html, body {
     font-size: 0.8rem;
     font-weight: 600;
     letter-spacing: 0.6px;
-    color: var(--text-primary);
 }
 
 .pulse-dot {
@@ -219,7 +208,6 @@ html, body {
     transform: scale(0.95);
 }
 
-/* Tactile Glass Surface */
 .tactile-surface {
     position: relative;
     background: linear-gradient(145deg, rgba(38, 8, 13, 0.66) 0%, rgba(16, 3, 5, 0.54) 100%);
@@ -262,7 +250,6 @@ html, body {
     opacity: 1;
 }
 
-/* Bento Grid */
 .bento-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -272,7 +259,6 @@ html, body {
 }
 
 .bento-tile {
-    position: relative;
     border-radius: var(--radius-xl);
     padding: 22px;
     text-decoration: none;
@@ -308,12 +294,10 @@ html, body {
     transform: scale(0.975) !important;
 }
 
-/* Hero Profile Tile */
 .tile-hero {
     grid-column: span 2;
     grid-row: span 2;
     padding: 26px;
-    cursor: default;
     background:
         radial-gradient(circle at 85% 15%, rgba(255, 71, 87, 0.2), transparent 55%),
         linear-gradient(145deg, rgba(44, 8, 14, 0.72) 0%, rgba(15, 2, 5, 0.62) 100%);
@@ -407,11 +391,8 @@ html, body {
     color: var(--text-secondary);
 }
 
-/* Clock & Visual Tempo Tiles */
 .tile-clock,
 .tile-control {
-    grid-column: span 1;
-    grid-row: span 1;
     text-align: left;
     font-family: inherit;
 }
@@ -473,8 +454,6 @@ html, body {
     color: var(--text-secondary);
 }
 
-/* Featured & Wide Tiles */
-.tile-featured,
 .tile-wide {
     grid-column: span 2;
     flex-direction: row;
@@ -558,10 +537,7 @@ html, body {
     color: #fff;
 }
 
-/* Social Square Tiles */
 .tile-social {
-    grid-column: span 1;
-    grid-row: span 1;
     gap: 16px;
 }
 
@@ -602,7 +578,6 @@ html, body {
     color: var(--text-secondary);
 }
 
-/* Spotify Equalizer */
 .equalizer {
     display: flex;
     align-items: flex-end;
@@ -628,7 +603,6 @@ html, body {
     50% { transform: scaleY(1); opacity: 1; }
 }
 
-/* Ripple, Toast & Skeleton */
 .ripple {
     position: absolute;
     border-radius: 50%;
@@ -710,7 +684,7 @@ html, body {
 
 .sk-hero { grid-column: span 2; grid-row: span 2; height: 260px; }
 .sk-stat,
-.sk-square { grid-column: span 1; height: 122px; }
+.sk-square { height: 122px; }
 .sk-wide { grid-column: span 2; height: 122px; }
 
 .shimmer {
@@ -724,15 +698,17 @@ html, body {
     100% { background-position: 200% 0; }
 }
 
-/* Entrance & Footer */
-@keyframes fadeInUp {
-    0% { opacity: 0; transform: translateY(24px) scale(0.97); }
-    100% { opacity: 1; transform: translateY(0) scale(1); }
+.fade-in {
+    opacity: 0;
 }
 
 body.web-ready .fade-in {
-    opacity: 0;
     animation: fadeInUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(24px) scale(0.97); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .delay-1 { animation-delay: 0.08s; }
@@ -750,7 +726,6 @@ body.web-ready .fade-in {
     text-transform: uppercase;
 }
 
-/* Responsive Breakpoints */
 @media (max-width: 680px) {
     .bento-wrapper {
         padding: 24px 16px 52px;
@@ -792,7 +767,6 @@ body.web-ready .fade-in {
         font-size: 1.15rem;
     }
 
-    .tile-featured,
     .tile-wide {
         gap: 12px;
     }
