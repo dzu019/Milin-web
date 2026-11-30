@@ -18,16 +18,6 @@
 </head>
 <body>
 
-    <svg class="svg-filters" aria-hidden="true">
-        <filter id="tactile-noise">
-            <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch" />
-            <feColorMatrix type="saturate" values="0" />
-            <feComponentTransfer>
-                <feFuncA type="linear" slope="0.08" />
-            </feComponentTransfer>
-        </filter>
-    </svg>
-
     <div class="fixed-bg-container" id="parallax-bg">
         <video autoplay muted loop playsinline id="video-bg" poster="profile.jpg">
             <source src="background.mp4" type="video/mp4">
@@ -77,9 +67,7 @@
         </header>
 
         <section class="bento-grid" id="bento-grid" aria-label="Tautan dan Informasi Profil">
-
-            <!-- Hero Profile -->
-            <article class="bento-tile tile-hero tactile-surface fade-in delay-1" data-parallax="0.1" data-tilt>
+            <article class="bento-tile tile-hero tactile-surface fade-in delay-1" data-parallax="0.1">
                 <div class="tile-noise"></div>
                 <div class="tile-glow"></div>
                 <div class="hero-top">
@@ -100,8 +88,7 @@
                 </div>
             </article>
 
-            <!-- Live Clock -->
-            <div class="bento-tile tile-clock tactile-surface fade-in delay-2" data-parallax="0.16" data-tilt>
+            <div class="bento-tile tile-clock tactile-surface fade-in delay-2" data-parallax="0.16">
                 <div class="tile-noise"></div>
                 <div class="tile-glow"></div>
                 <div class="clock-header">
@@ -112,8 +99,7 @@
                 <div class="clock-zone">GMT+7 &bull; AKTIF</div>
             </div>
 
-            <!-- Visual Mode Control -->
-            <button type="button" id="video-speed-btn" class="bento-tile tile-control tactile-surface fade-in delay-2" data-parallax="0.14" data-tilt>
+            <button type="button" id="video-speed-btn" class="bento-tile tile-control tactile-surface fade-in delay-2" data-parallax="0.14">
                 <div class="tile-noise"></div>
                 <div class="tile-glow"></div>
                 <div class="control-top">
@@ -126,11 +112,10 @@
                 </div>
             </button>
 
-            <!-- Featured: WhatsApp Channel -->
-            <a href="https://whatsapp.com/channel/0029Vb6ukqnHQbS4mKP0j80L" target="_blank" rel="noopener noreferrer" class="bento-tile tile-featured tactile-surface fade-in delay-2" data-parallax="0.12" data-tilt>
+            <a href="https://whatsapp.com/channel/0029Vb6ukqnHQbS4mKP0j80L" target="_blank" rel="noopener noreferrer" class="bento-tile tile-wide tactile-surface fade-in delay-2" data-parallax="0.12">
                 <div class="tile-noise"></div>
                 <div class="tile-glow"></div>
-                <div class="tile-icon-box whatsapp-accent">
+                <div class="tile-icon-box">
                     <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
                 </div>
                 <div class="tile-info">
@@ -143,12 +128,11 @@
                 </div>
             </a>
 
-            <!-- Social Links -->
-            <a href="https://www.instagram.com/shotozakirei?igsh=dWJhZ2p1bHVxM3g4" target="_blank" rel="noopener noreferrer" class="bento-tile tile-social tactile-surface fade-in delay-3" data-parallax="0.18" data-tilt>
+            <a href="https://www.instagram.com/shotozakirei" target="_blank" rel="noopener noreferrer" class="bento-tile tile-social tactile-surface fade-in delay-3" data-parallax="0.18">
                 <div class="tile-noise"></div>
                 <div class="tile-glow"></div>
                 <div class="social-top">
-                    <div class="tile-icon-box ig-accent">
+                    <div class="tile-icon-box">
                         <i class="fa-brands fa-instagram" aria-hidden="true"></i>
                     </div>
                     <i class="fa-solid fa-arrow-up-right-from-square external-mini" aria-hidden="true"></i>
@@ -159,11 +143,11 @@
                 </div>
             </a>
 
-            <a href="https://www.tiktok.com/@shotozakirei?_r=1&_t=ZS-93f23U8706v" target="_blank" rel="noopener noreferrer" class="bento-tile tile-social tactile-surface fade-in delay-3" data-parallax="0.2" data-tilt>
+            <a href="https://www.tiktok.com/@shotozakirei" target="_blank" rel="noopener noreferrer" class="bento-tile tile-social tactile-surface fade-in delay-3" data-parallax="0.2">
                 <div class="tile-noise"></div>
                 <div class="tile-glow"></div>
                 <div class="social-top">
-                    <div class="tile-icon-box tt-accent">
+                    <div class="tile-icon-box">
                         <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
                     </div>
                     <i class="fa-solid fa-arrow-up-right-from-square external-mini" aria-hidden="true"></i>
@@ -174,11 +158,11 @@
                 </div>
             </a>
 
-            <a href="https://t.me/Shotozakirei" target="_blank" rel="noopener noreferrer" class="bento-tile tile-social tactile-surface fade-in delay-3" data-parallax="0.15" data-tilt>
+            <a href="https://t.me/Shotozakirei" target="_blank" rel="noopener noreferrer" class="bento-tile tile-social tactile-surface fade-in delay-3" data-parallax="0.15">
                 <div class="tile-noise"></div>
                 <div class="tile-glow"></div>
                 <div class="social-top">
-                    <div class="tile-icon-box tg-accent">
+                    <div class="tile-icon-box">
                         <i class="fa-brands fa-telegram" aria-hidden="true"></i>
                     </div>
                     <i class="fa-solid fa-arrow-up-right-from-square external-mini" aria-hidden="true"></i>
@@ -189,11 +173,11 @@
                 </div>
             </a>
 
-            <a href="https://discord.gg/cfd326227" target="_blank" rel="noopener noreferrer" class="bento-tile tile-social tactile-surface fade-in delay-3" data-parallax="0.22" data-tilt>
+            <a href="https://discord.gg/cfd326227" target="_blank" rel="noopener noreferrer" class="bento-tile tile-social tactile-surface fade-in delay-3" data-parallax="0.22">
                 <div class="tile-noise"></div>
                 <div class="tile-glow"></div>
                 <div class="social-top">
-                    <div class="tile-icon-box dc-accent">
+                    <div class="tile-icon-box">
                         <i class="fa-brands fa-discord" aria-hidden="true"></i>
                     </div>
                     <i class="fa-solid fa-arrow-up-right-from-square external-mini" aria-hidden="true"></i>
@@ -204,11 +188,10 @@
                 </div>
             </a>
 
-            <!-- Spotify Playlist -->
-            <a href="https://open.spotify.com/playlist/0ff775cba06f4e4d" target="_blank" rel="noopener noreferrer" class="bento-tile tile-wide tactile-surface fade-in delay-4" data-parallax="0.12" data-tilt>
+            <a href="https://open.spotify.com/playlist/0ff775cba06f4e4d" target="_blank" rel="noopener noreferrer" class="bento-tile tile-wide tactile-surface fade-in delay-4" data-parallax="0.12">
                 <div class="tile-noise"></div>
                 <div class="tile-glow"></div>
-                <div class="tile-icon-box sp-accent">
+                <div class="tile-icon-box">
                     <i class="fa-brands fa-spotify" aria-hidden="true"></i>
                 </div>
                 <div class="tile-info">
@@ -221,11 +204,10 @@
                 </div>
             </a>
 
-            <!-- NGL Anonymous Q&A -->
-            <a href="https://ngl.link/shotozakirei" target="_blank" rel="noopener noreferrer" class="bento-tile tile-wide tile-ngl tactile-surface fade-in delay-4" data-parallax="0.08" data-tilt>
+            <a href="https://ngl.link/shotozakirei" target="_blank" rel="noopener noreferrer" class="bento-tile tile-wide tactile-surface fade-in delay-4" data-parallax="0.08">
                 <div class="tile-noise"></div>
                 <div class="tile-glow"></div>
-                <div class="tile-icon-box ngl-accent">
+                <div class="tile-icon-box">
                     <i class="fa-solid fa-user-secret" aria-hidden="true"></i>
                 </div>
                 <div class="tile-info">
@@ -237,7 +219,6 @@
                     <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
                 </div>
             </a>
-
         </section>
 
         <footer class="footer fade-in delay-4" data-parallax="0.05">
