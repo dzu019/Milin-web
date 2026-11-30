@@ -1,147 +1,202 @@
-(() => {
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const loader = document.getElementById('loader');
-  const video = document.getElementById('bg-video');
-  const bgParallaxWrap = document.getElementById('bg-parallax-wrap');
-  const cards = document.querySelectorAll('.bento-card');
-  const parallaxItems = document.querySelectorAll('[data-speed]');
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const copyToast = document.getElementById('copy-toast');
+const greetingEl = document.getElementById('greeting');
+const clockEl = document.getElementById('live-clock');
 
-  const hideLoader = () => {
-    if (!loader) return;
-    loader.classList.add('hidden');
-  };
+function getGreeting(hour) {
+    if (hour >= 5 && hour < 11) return 'Selamat Pagi 🌤️';
+    if (hour >= 11 && hour < 15) return 'Selamat Siang ☀️';
+    if (hour >= 15 && hour < 18) return 'Selamat Sore 🌅';
+    return 'Selamat Malam 🌙';
+}
 
-  if (video) {
-    video.play().catch(() => {});
-    if (video.readyState >= 2) {
-      setTimeout(hideLoader, 250);
-    } else {
-      video.addEventListener('loadeddata', () => setTimeout(hideLoader, 250), { once: true });
-      setTimeout(hideLoader, 1200);
-    }
-  } else {
-    hideLoader();
-  }
+function updateTimeAndGreeting() {
+    const now = new Date();
+    const hour = now.getHours();
+    const pad = (n) => String(n).padStart(2, '0');
 
-  const updateClock = () => {
-    const clockEl = document.getElementById('wib-clock');
-    if (!clockEl) return;
-    try {
-      const now = new Date();
-      const timeStr = new Intl.DateTimeFormat('id-ID', {
-        timeZone: 'Asia/Jakarta',
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-        hour12: false
-      }).format(now);
-      clockEl.textContent = `${timeStr.replace(/\./g, ':')} WIB`;
-    } catch (e) {
-      clockEl.textContent = 'ONLINE • WIB';
-    }
-  };
-  updateClock();
-  setInterval(updateClock, 1000);
+    if (greetingEl) greetingEl.textContent = getGreeting(hour);
+    if (clockEl) clockEl.textContent = `${pad(hour)}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+}
 
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const delay = Number(entry.target.dataset.delay || 0);
-          setTimeout(() => {
-            entry.target.classList.add('is-visible');
-          }, delay);
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
-  );
+updateTimeAndGreeting();
+setInterval(updateTimeAndGreeting, 1000);
 
-  cards.forEach((card, idx) => {
-    card.dataset.delay = String(idx * 55);
-    revealObserver.observe(card);
-  });
+function revealPage() {
+    const skeleton = document.getElementById('skeleton');
+    if (!skeleton || skeleton.classList.contains('loaded')) return;
 
-  if (!prefersReducedMotion) {
-    cards.forEach((card) => {
-      card.addEventListener('pointermove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        card.style.setProperty('--mx', `${x}px`);
-        card.style.setProperty('--my', `${y}px`);
-      });
-    });
+    skeleton.classList.add('loaded');
+    document.body.classList.add('web-ready');
+}
 
-    let currentScroll = window.scrollY;
-    let targetScroll = window.scrollY;
-    let ticking = false;
+window.addEventListener('load', () => setTimeout(revealPage, 550), { once: true });
+setTimeout(revealPage, 2800);
 
-    const updateParallax = () => {
-      currentScroll += (targetScroll - currentScroll) * 0.14;
+const videoBg = document.getElementById('video-bg');
+const speedBtn = document.getElementById('video-speed-btn');
+const vibeBadge = document.getElementById('vibe-badge');
+const vibeIcon = document.getElementById('vibe-icon');
 
-      if (bgParallaxWrap) {
-        const bgOffset = Math.min(currentScroll * 0.12, 85);
-        const bgScale = 1 + Math.min(currentScroll * 0.00018, 0.08);
-        bgParallaxWrap.style.transform = `translate3d(0, ${bgOffset.toFixed(1)}px, 0) scale(${bgScale.toFixed(4)})`;
-      }
+const videoModes = [
+    { label: 'NORMAL', rate: 1.0, filter: 'brightness(0.62) contrast(1.14) saturate(1.18)', icon: 'fa-film' },
+    { label: 'CHILL 0.5x', rate: 0.5, filter: 'brightness(0.55) contrast(1.2) saturate(1.35)', icon: 'fa-wand-magic-sparkles' },
+    { label: 'HYPER 1.5x', rate: 1.5, filter: 'brightness(0.72) contrast(1.18) saturate(1.4)', icon: 'fa-bolt-lightning' }
+];
+let currentModeIdx = 0;
 
-      parallaxItems.forEach((el) => {
-        const speed = parseFloat(el.dataset.speed || '0');
-        const yPos = -(currentScroll * speed * 0.22);
-        el.style.setProperty('--py', `${yPos.toFixed(1)}px`);
-      });
+speedBtn?.addEventListener('click', () => {
+    if (!videoBg) return;
+    currentModeIdx = (currentModeIdx + 1) % videoModes.length;
+    const { label, rate, filter, icon } = videoModes[currentModeIdx];
 
-      if (Math.abs(targetScroll - currentScroll) > 0.4) {
-        requestAnimationFrame(updateParallax);
-      } else {
-        ticking = false;
-      }
+    videoBg.playbackRate = rate;
+    videoBg.style.filter = filter;
+    if (vibeBadge) vibeBadge.textContent = label;
+    if (vibeIcon) vibeIcon.className = `fa-solid ${icon}`;
+});
+
+const toast = document.getElementById('toast');
+let toastTimeout;
+
+function showToast() {
+    if (!toast) return;
+    toast.classList.add('show');
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+document.getElementById('share-btn')?.addEventListener('click', async () => {
+    const shareData = {
+        title: 'Shotozakirei | Bento Hub',
+        text: 'Temukan profil dan tautan resmi dari Shotozakirei.',
+        url: window.location.href
     };
 
-    window.addEventListener(
-      'scroll',
-      () => {
-        targetScroll = window.scrollY;
-        if (!ticking) {
-          ticking = true;
-          requestAnimationFrame(updateParallax);
+    if (navigator.share) {
+        try {
+            await navigator.share(shareData);
+            return;
+        } catch (err) {
+            if (err.name === 'AbortError') return;
         }
-      },
-      { passive: true }
-    );
-  }
+    }
 
-  filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const cat = btn.dataset.filter;
-      filterBtns.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
+    try {
+        await navigator.clipboard?.writeText(window.location.href);
+        showToast();
+    } catch {}
+});
 
-      cards.forEach((card) => {
-        const cardCat = card.dataset.category;
-        if (!cardCat) return;
-        if (cat === 'all' || cardCat === cat) {
-          card.classList.remove('filtered-out');
-        } else {
-          card.classList.add('filtered-out');
+const parallaxBg = document.getElementById('parallax-bg');
+const parallaxParticles = document.getElementById('parallax-particles');
+const ambientCursor = document.getElementById('ambient-cursor');
+const parallaxItems = Array.from(document.querySelectorAll('[data-parallax]')).map((el) => ({
+    el,
+    speed: parseFloat(el.dataset.parallax) || 0.1
+}));
+
+const hasFinePointer = window.matchMedia('(pointer: fine)').matches;
+let targetScrollY = window.scrollY;
+let currentScrollY = window.scrollY;
+let mouseNormX = 0;
+let mouseNormY = 0;
+
+window.addEventListener('scroll', () => {
+    targetScrollY = window.scrollY;
+}, { passive: true });
+
+if (hasFinePointer) {
+    window.addEventListener('mousemove', (e) => {
+        mouseNormX = (e.clientX / window.innerWidth - 0.5) * 2;
+        mouseNormY = (e.clientY / window.innerHeight - 0.5) * 2;
+
+        if (ambientCursor) {
+            ambientCursor.style.left = `${e.clientX}px`;
+            ambientCursor.style.top = `${e.clientY}px`;
         }
-      });
-    });
-  });
+    }, { passive: true });
+}
 
-  const copyIdBtn = document.getElementById('copy-handle-btn');
-  if (copyIdBtn && copyToast) {
-    copyIdBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      const textToCopy = copyIdBtn.dataset.copy || '@Milin';
-      navigator.clipboard?.writeText(textToCopy).catch(() => {});
-      copyToast.classList.add('show');
-      setTimeout(() => copyToast.classList.remove('show'), 2200);
+function getParallaxTransform(speed) {
+    const yPos = currentScrollY * -speed;
+    const shift = speed * 18;
+    return `translate3d(${mouseNormX * shift}px, ${yPos + mouseNormY * shift}px, 0)`;
+}
+
+function animateParallax() {
+    currentScrollY += (targetScrollY - currentScrollY) * 0.09;
+
+    if (parallaxBg) {
+        parallaxBg.style.transform = `translate3d(${mouseNormX * -10}px, ${currentScrollY * -0.12 + mouseNormY * -10}px, 0)`;
+    }
+
+    if (parallaxParticles) {
+        parallaxParticles.style.transform = `translate3d(${mouseNormX * -18}px, ${currentScrollY * -0.22 + mouseNormY * -18}px, 0)`;
+    }
+
+    for (const { el, speed } of parallaxItems) {
+        if (!el.dataset.tilting) {
+            el.style.transform = getParallaxTransform(speed);
+        }
+    }
+
+    requestAnimationFrame(animateParallax);
+}
+
+requestAnimationFrame(animateParallax);
+
+document.querySelectorAll('.bento-tile').forEach((tile) => {
+    const speed = parseFloat(tile.dataset.parallax) || 0.1;
+
+    if (hasFinePointer) {
+        tile.addEventListener('mousemove', (e) => {
+            const rect = tile.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            tile.dataset.tilting = '1';
+            tile.style.setProperty('--mouse-x', `${x}px`);
+            tile.style.setProperty('--mouse-y', `${y}px`);
+
+            const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -6;
+            const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 6;
+
+            tile.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px) scale(1.015)`;
+        });
+
+        tile.addEventListener('mouseleave', () => {
+            delete tile.dataset.tilting;
+            tile.style.transform = getParallaxTransform(speed);
+        });
+    }
+
+    tile.addEventListener('click', (e) => {
+        const rect = tile.getBoundingClientRect();
+        const diameter = Math.max(tile.clientWidth, tile.clientHeight);
+        const radius = diameter / 2;
+
+        const circle = document.createElement('span');
+        circle.className = 'ripple';
+        circle.style.width = circle.style.height = `${diameter}px`;
+        circle.style.left = `${e.clientX - rect.left - radius}px`;
+        circle.style.top = `${e.clientY - rect.top - radius}px`;
+
+        tile.querySelector('.ripple')?.remove();
+        tile.appendChild(circle);
+        circle.addEventListener('animationend', () => circle.remove(), { once: true });
     });
-  }
-})();
+});
+
+const sparkIcons = ['✦', '✧', '⚡', '★'];
+
+document.addEventListener('click', (e) => {
+    if (e.target.closest('.bento-tile, .icon-action-btn')) return;
+
+    const spark = document.createElement('div');
+    spark.className = 'click-effect';
+    spark.textContent = sparkIcons[Math.floor(Math.random() * sparkIcons.length)];
+    spark.style.left = `${e.clientX - 10}px`;
+    spark.style.top = `${e.clientY - 10}px`;
+    document.body.appendChild(spark);
+
+    spark.addEventListener('animationend', () => spark.remove(), { once: true });
+});
