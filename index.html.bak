@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Links | Shotozakirei</title>
+    <meta name="description" content="Official Links Shotozakirei">
+    <meta property="og:title" content="Shotozakirei | Links">
+    <meta property="og:description" content="Managed by Ilmi">
+    <meta property="og:image" content="avatar.jpg">
+    <link rel="icon" type="image/jpeg" href="avatar.jpg">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="fixed-bg-container">
+        <video autoplay muted loop playsinline disablePictureInPicture id="video-bg">
+            <source src="bg.mp4" type="video/mp4">
+        </video>
+        <div class="overlay"></div>
+    </div>
+    
+    <div class="particles" aria-hidden="true">
+        <span style="--delay: 0s; --left: 15%; --duration: 8s; --size: 1rem;">✦</span>
+        <span style="--delay: 3s; --left: 45%; --duration: 9s; --size: 0.8rem;">✧</span>
+        <span style="--delay: 1s; --left: 80%; --duration: 7s; --size: 1.2rem;">✦</span>
+        <span style="--delay: 5s; --left: 25%; --duration: 10s; --size: 0.7rem;">+</span>
+    </div>
+
+    <div id="toast" class="toast"><i class="fa-solid fa-check"></i>Link disalin!</div>
+
+    <div class="container">
+        <div class="share-btn fade-in" id="share-btn" aria-label="Share">
+            <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
+        </div>
+        <div class="ambient-glow"></div>
+
+        <div class="skeleton-wrapper" id="skeleton">
+            <div class="shimmer sk-avatar"></div>
+            <div class="shimmer sk-greeting"></div>
+            <div class="shimmer sk-title"></div>
+            <div class="shimmer sk-username"></div>
+            <div class="shimmer sk-bio"></div>
+            <div class="sk-links-container">
+                <div class="shimmer sk-card"></div>
+                <div class="shimmer sk-card"></div>
+                <div class="shimmer sk-card"></div>
+                <div class="shimmer sk-card"></div>
+            </div>
+        </div>
+        
+        <div class="fade-in delay-1 profile-section">
+            
+            <img src="avatar.jpg" alt="Profile Shotozakirei" class="avatar">
+            
+            <div class="greeting" id="greeting"></div>
+            <h1>Shotozakirei</h1>
+            <div class="username">@shotozakirei</div>
+            <div class="bio"></div>
+        </div>
+
+        <div class="links-container fade-in delay-2">
+            <a href="https://open.spotify.com/user/31fr7mfuacdokppwhjcdi3zkzsla?si=2vas8obmST2ssZBLgJE0KA" class="link-card" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-spotify" aria-hidden="true"></i><span>Spotify</span>
+            </a>
+            <a href="https://www.instagram.com/m.shotozakirei?igsh=YmJoODdnYzNrcG02" class="link-card" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-instagram" aria-hidden="true"></i><span>Instagram</span>
+            </a>
+            <a href="https://tiktok.com/@alonerlonly" class="link-card" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-tiktok" aria-hidden="true"></i><span>TikTok</span>
+            </a>
+            <a href="https://www.instagram.com/dzul_019?xtok=MXAwdzh1NzFqNW05cA==" class="link-card" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-instagram" aria-hidden="true"></i><span>Ilmi</span>
+            </a>
+        </div>
+
+        <div class="footer fade-in delay-3">MANAGED BY ILMI © 2026</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+    </html>
+    

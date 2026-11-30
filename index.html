@@ -12,78 +12,195 @@
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="fixed-bg-container">
+    <div class="fixed-bg-container" aria-hidden="true">
         <video autoplay muted loop playsinline disablePictureInPicture id="video-bg">
             <source src="bg.mp4" type="video/mp4">
         </video>
         <div class="overlay"></div>
+        <div class="noise-layer"></div>
     </div>
     
-    <div class="particles" aria-hidden="true">
-        <span style="--delay: 0s; --left: 15%; --duration: 8s; --size: 1rem;">✦</span>
-        <span style="--delay: 3s; --left: 45%; --duration: 9s; --size: 0.8rem;">✧</span>
-        <span style="--delay: 1s; --left: 80%; --duration: 7s; --size: 1.2rem;">✦</span>
-        <span style="--delay: 5s; --left: 25%; --duration: 10s; --size: 0.7rem;">+</span>
+    <div class="particles" id="parallax-particles" aria-hidden="true">
+        <span style="--delay: 0s; --left: 12%; --duration: 9s; --size: 1rem;">✦</span>
+        <span style="--delay: 3s; --left: 48%; --duration: 11s; --size: 0.75rem;">✧</span>
+        <span style="--delay: 1s; --left: 82%; --duration: 8s; --size: 1.15rem;">✦</span>
+        <span style="--delay: 5s; --left: 28%; --duration: 12s; --size: 0.7rem;">+</span>
+        <span style="--delay: 2s; --left: 68%; --duration: 10s; --size: 0.85rem;">✧</span>
     </div>
 
-    <div id="toast" class="toast"><i class="fa-solid fa-check"></i>Link disalin!</div>
+    <div id="toast" class="toast"><i class="fa-solid fa-check"></i><span>Link disalin!</span></div>
 
-    <div class="container">
-        <div class="share-btn fade-in" id="share-btn" aria-label="Share">
-            <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
-        </div>
-        <div class="ambient-glow"></div>
-
-        <div class="skeleton-wrapper" id="skeleton">
-            <div class="shimmer sk-avatar"></div>
-            <div class="shimmer sk-greeting"></div>
-            <div class="shimmer sk-title"></div>
-            <div class="shimmer sk-username"></div>
-            <div class="shimmer sk-bio"></div>
-            <div class="sk-links-container">
-                <div class="shimmer sk-card"></div>
-                <div class="shimmer sk-card"></div>
-                <div class="shimmer sk-card"></div>
-                <div class="shimmer sk-card"></div>
+    <div class="skeleton-wrapper" id="skeleton">
+        <div class="sk-inner">
+            <div class="shimmer sk-hero"></div>
+            <div class="sk-bento">
+                <div class="shimmer sk-tile-wide"></div>
+                <div class="shimmer sk-tile-sq"></div>
+                <div class="shimmer sk-tile-sq"></div>
+                <div class="shimmer sk-tile-wide"></div>
             </div>
         </div>
-        
-        <div class="fade-in delay-1 profile-section">
-            
-            <img src="avatar.jpg" alt="Profile Shotozakirei" class="avatar">
-            
-            <div class="greeting" id="greeting"></div>
-            <h1>Shotozakirei</h1>
-            <div class="username">@shotozakirei</div>
-            <div class="bio"></div>
-        </div>
-
-        <div class="links-container fade-in delay-2">
-            <a href="https://open.spotify.com/user/31fr7mfuacdokppwhjcdi3zkzsla?si=2vas8obmST2ssZBLgJE0KA" class="link-card" target="_blank" rel="noopener noreferrer">
-                <i class="fa-brands fa-spotify" aria-hidden="true"></i><span>Spotify</span>
-            </a>
-            <a href="https://www.instagram.com/m.shotozakirei?igsh=YmJoODdnYzNrcG02" class="link-card" target="_blank" rel="noopener noreferrer">
-                <i class="fa-brands fa-instagram" aria-hidden="true"></i><span>Instagram</span>
-            </a>
-            <a href="https://tiktok.com/@alonerlonly" class="link-card" target="_blank" rel="noopener noreferrer">
-                <i class="fa-brands fa-tiktok" aria-hidden="true"></i><span>TikTok</span>
-            </a>
-            <a href="https://www.instagram.com/dzul_019?xtok=MXAwdzh1NzFqNW05cA==" class="link-card" target="_blank" rel="noopener noreferrer">
-                <i class="fa-brands fa-instagram" aria-hidden="true"></i><span>Ilmi</span>
-            </a>
-        </div>
-
-        <div class="footer fade-in delay-3">MANAGED BY ILMI © 2026</div>
     </div>
+
+    <main class="container" id="parallax-stage">
+        <div class="ambient-glow" id="ambient-glow" aria-hidden="true"></div>
+
+        <header class="topbar fade-in">
+            <div class="status-pill">
+                <span class="pulse-dot"></span>
+                <span class="greeting" id="greeting">Selamat Malam</span>
+            </div>
+            <button class="share-btn" id="share-btn" aria-label="Bagikan Profil">
+                <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
+            </button>
+        </header>
+
+        <section class="hero-bento fade-in delay-1" data-parallax="0.06" data-tilt>
+            <div class="card-texture" aria-hidden="true"></div>
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="hero-top">
+                <div class="avatar-wrap">
+                    <img src="avatar.jpg" alt="Profile Shotozakirei" class="avatar">
+                    <span class="avatar-ring"></span>
+                </div>
+                <div class="hero-badge">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>OFFICIAL HUB</span>
+                </div>
+            </div>
+            <div class="hero-Identity">
+                <h1>Shotozakirei</h1>
+                <div class="username">@shotozakirei</div>
+                <p class="bio">Digital archive, curated soundscapes & daily visual fragments.</p>
+            </div>
+            <div class="hero-meta">
+                <div class="meta-chip">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>4 Channels</span>
+                </div>
+                <div class="meta-chip">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Managed by Ilmi</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider fade-in delay-2">
+            <span>FEATURED CHANNELS</span>
+            <div class="divider-line"></div>
+            <span class="scroll-hint"><i class="fa-solid fa-arrows-up-down"></i> PARALLAX</span>
+        </div>
+
+        <section class="bento-grid fade-in delay-2" aria-label="Daftar Link">
+            <a href="https://open.spotify.com/user/31fr7mfuacdokppwhjcdi3zkzsla?si=2vas8obmST2ssZBLgJE0KA"
+               class="link-card bento-wide theme-spotify"
+               data-parallax="0.11"
+               data-tilt
+               target="_blank"
+               rel="noopener noreferrer">
+                <div class="card-texture" aria-hidden="true"></div>
+                <div class="card-glow" aria-hidden="true"></div>
+                <div class="bento-head">
+                    <div class="icon-box">
+                        <i class="fa-brands fa-spotify" aria-hidden="true"></i>
+                    </div>
+                    <div class="live-eq" aria-hidden="true">
+                        <span></span><span></span><span></span><span></span>
+                    </div>
+                    <div class="arrow-pill">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </div>
+                </div>
+                <div class="bento-body">
+                    <span class="card-tag">AUDIO STREAM • PLAYLIST</span>
+                    <span class="card-title">Spotify</span>
+                    <p class="card-sub">Dengarkan rotasi musik & playlist pilihan Shotozakirei</p>
+                </div>
+            </a>
+
+            <a href="https://www.instagram.com/m.shotozakirei?igsh=YmJoODdnYzNrcG02"
+               class="link-card bento-tall theme-ig"
+               data-parallax="0.16"
+               data-tilt
+               target="_blank"
+               rel="noopener noreferrer">
+                <div class="card-texture" aria-hidden="true"></div>
+                <div class="card-glow" aria-hidden="true"></div>
+                <div class="bento-head">
+                    <div class="icon-box">
+                        <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                    </div>
+                    <div class="arrow-pill">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </div>
+                </div>
+                <div class="bento-body">
+                    <span class="card-tag">VISUAL FEED</span>
+                    <span class="card-title">Instagram</span>
+                    <p class="card-sub">@m.shotozakirei</p>
+                </div>
+            </a>
+
+            <a href="https://tiktok.com/@alonerlonly"
+               class="link-card bento-tall theme-tiktok"
+               data-parallax="0.21"
+               data-tilt
+               target="_blank"
+               rel="noopener noreferrer">
+                <div class="card-texture" aria-hidden="true"></div>
+                <div class="card-glow" aria-hidden="true"></div>
+                <div class="bento-head">
+                    <div class="icon-box">
+                        <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
+                    </div>
+                    <div class="arrow-pill">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </div>
+                </div>
+                <div class="bento-body">
+                    <span class="card-tag">SHORT CLIPS</span>
+                    <span class="card-title">TikTok</span>
+                    <p class="card-sub">@alonerlonly</p>
+                </div>
+            </a>
+
+            <a href="https://www.instagram.com/dzul_019?xtok=MXAwdzh1NzFqNW05cA=="
+               class="link-card bento-wide bento-manager theme-ilmi"
+               data-parallax="0.14"
+               data-tilt
+               target="_blank"
+               rel="noopener noreferrer">
+                <div class="card-texture" aria-hidden="true"></div>
+                <div class="card-glow" aria-hidden="true"></div>
+                <div class="manager-row">
+                    <div class="icon-box">
+                        <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                    </div>
+                    <div class="bento-body">
+                        <span class="card-tag">MANAGEMENT & CURATION</span>
+                        <span class="card-title">Ilmi</span>
+                        <p class="card-sub">Connect via Instagram @dzul_019</p>
+                    </div>
+                    <div class="arrow-pill">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </div>
+                </div>
+            </a>
+        </section>
+
+        <footer class="footer fade-in delay-3" data-parallax="0.05">
+            <div class="footer-line"></div>
+            <div class="footer-text">MANAGED BY ILMI © 2026</div>
+        </footer>
+    </main>
 
     <script src="script.js"></script>
 </body>
-    </html>
-    
+</html>
