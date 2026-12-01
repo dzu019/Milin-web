@@ -94,8 +94,8 @@
             if (navigator.share) {
                 try {
                     await navigator.share({
-                        title: 'Shotozakirei | Links',
-                        text: 'Temukan profil dan link resmi dari Shotozakirei.',
+                        title: 'Shotozakirei | Tautan',
+                        text: 'Temukan profil dan tautan resmi Shotozakirei.',
                         url
                     });
                     return;
@@ -105,9 +105,9 @@
             }
             try {
                 const ok = await copyText(url);
-                showToast(ok ? 'Link disalin' : 'Gagal menyalin link');
+                showToast(ok ? 'Tautan disalin' : 'Gagal menyalin tautan');
             } catch (err) {
-                showToast('Gagal menyalin link');
+                showToast('Gagal menyalin tautan');
             }
         });
     }

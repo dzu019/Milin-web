@@ -63,6 +63,16 @@ a {
     text-decoration: none;
 }
 
+a[href],
+button:not(:disabled),
+[role="button"] {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
 button {
     font: inherit;
     color: inherit;
@@ -122,7 +132,16 @@ button {
     box-shadow: var(--shadow);
 }
 
-.glass::after {
+.card-surface {
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(165deg, rgba(255, 120, 110, 0.055), transparent 46%), rgba(18, 7, 8, 0.84);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+}
+
+.glass::after,
+.card-surface::after {
     content: "";
     position: absolute;
     top: 0;
@@ -438,9 +457,9 @@ button {
 
 .link-arrow {
     grid-area: arrow;
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     color: var(--text-3);
-    opacity: 0.75;
+    opacity: 0.42;
     transition: transform 0.4s var(--ease-out), opacity 0.3s ease;
 }
 
@@ -613,18 +632,15 @@ html.is-ready .rise {
     }
 }
 
+.tile:focus-visible .link-arrow {
+    opacity: 0.95;
+    transform: translate3d(2px, -2px, 0);
+}
+
 @media (max-width: 359px) {
     :root {
         --pad: 14px;
         --gap: 10px;
-    }
-
-    .greeting {
-        display: none;
-    }
-
-    .greeting + .pill-sep {
-        display: none;
     }
 }
 
