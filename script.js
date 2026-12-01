@@ -1,172 +1,331 @@
-const hour = new Date().getHours();
-const greetingEl = document.getElementById('greeting');
-if (greetingEl) {
-    if (hour >= 5 && hour < 11) greetingEl.textContent = 'Selamat Pagi 🌤️';
-    else if (hour >= 11 && hour < 15) greetingEl.textContent = 'Selamat Siang ☀️';
-    else if (hour >= 15 && hour < 18) greetingEl.textContent = 'Selamat Sore 🌅';
-    else greetingEl.textContent = 'Selamat Malam 🌙';
-}
+(() => {
+    'use strict';
 
-function revealPage() {
-    const skeleton = document.getElementById('skeleton');
-    if (!skeleton || skeleton.classList.contains('loaded')) return;
-    skeleton.classList.add('loaded');
-    document.body.classList.add('web-ready');
-}
+    const root = document.documentElement;
+    const mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const mqFine = window.matchMedia('(hover: hover) and (pointer: fine)');
+    let reduce = mqReduce.matches;
+    let fine = mqFine.matches;
 
-window.addEventListener('load', () => {
-    setTimeout(revealPage, 600);
-}, { once: true });
-
-setTimeout(revealPage, 3000);
-
-const shareBtn = document.getElementById('share-btn');
-const toast = document.getElementById('toast');
-let toastTimer;
-
-shareBtn?.addEventListener('click', async () => {
-    const shareData = {
-        title: 'Shotozakirei | Links',
-        text: 'Temukan profil dan link resmi dari Shotozakirei.',
-        url: window.location.href
+    const onChange = (mq, fn) => {
+        if (mq.addEventListener) mq.addEventListener('change', fn);
+        else if (mq.addListener) mq.addListener(fn);
     };
 
-    if (navigator.share) {
-        try {
-            await navigator.share(shareData);
+    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+    const video = document.getElementById('video-bg');
+    const syncVideo = () => {
+        if (!video) return;
+        if (reduce || document.hidden) {
+            video.pause();
             return;
+        }
+        const p = video.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+    };
+
+    if (video) {
+        video.muted = true;
+        syncVideo();
+        document.addEventListener('visibilitychange', syncVideo);
+    }
+
+    const greetingEl = document.getElementById('greeting');
+    const clockEl = document.getElementById('clock');
+    const pad = (n) => String(n).padStart(2, '0');
+    const greetFor = (h) => {
+        if (h >= 4 && h < 11) return 'Selamat pagi';
+        if (h >= 11 && h < 15) return 'Selamat siang';
+        if (h >= 15 && h < 18) return 'Selamat sore';
+        return 'Selamat malam';
+    };
+    const tickClock = () => {
+        const now = new Date();
+        const h = now.getHours();
+        const label = `${pad(h)}:${pad(now.getMinutes())}`;
+        if (greetingEl) greetingEl.textContent = greetFor(h);
+        if (clockEl) {
+            clockEl.textContent = label;
+            clockEl.dateTime = label;
+        }
+        window.setTimeout(tickClock, 60000 - (now.getSeconds() * 1000 + now.getMilliseconds()) + 30);
+    };
+    tickClock();
+
+    const shareBtn = document.getElementById('share-btn');
+    const toast = document.getElementById('toast');
+    const toastText = document.getElementById('toast-text');
+    let toastTimer = 0;
+
+    const showToast = (msg) => {
+        if (!toast) return;
+        if (toastText) toastText.textContent = msg;
+        toast.classList.add('is-visible');
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 2400);
+    };
+
+    const copyText = async (text) => {
+        if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+            return true;
+        }
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try {
+            ok = document.execCommand('copy');
         } catch (err) {
-            if (err.name === 'AbortError') return;
+            ok = false;
         }
-    }
-
-    try {
-        await navigator.clipboard?.writeText(window.location.href);
-        if (toast) {
-            toast.classList.add('show');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
-        }
-    } catch {}
-});
-
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const hasFinePointer = window.matchMedia('(pointer: fine)').matches;
-const parallaxBg = document.getElementById('parallax-bg');
-const parallaxParticles = document.getElementById('parallax-particles');
-const ambientGlow = document.getElementById('ambient-glow');
-const parallaxItems = Array.from(document.querySelectorAll('[data-parallax]')).map((el) => ({
-    el,
-    speed: parseFloat(el.dataset.parallax) || 0.1
-}));
-
-let targetScrollY = window.scrollY;
-let currentScrollY = window.scrollY;
-let mouseNormX = 0;
-let mouseNormY = 0;
-
-if (!prefersReducedMotion) {
-    window.addEventListener('scroll', () => {
-        targetScrollY = window.scrollY;
-    }, { passive: true });
-
-    if (hasFinePointer) {
-        window.addEventListener('mousemove', (e) => {
-            mouseNormX = (e.clientX / window.innerWidth - 0.5) * 2;
-            mouseNormY = (e.clientY / window.innerHeight - 0.5) * 2;
-
-            if (ambientGlow) {
-                ambientGlow.style.left = `${e.clientX}px`;
-                ambientGlow.style.top = `${e.clientY}px`;
-            }
-        }, { passive: true });
-    }
-
-    const getParallaxTransform = (speed) => {
-        const yPos = currentScrollY * -speed;
-        const shift = speed * 16;
-        return `translate3d(${mouseNormX * shift}px, ${yPos + mouseNormY * shift}px, 0)`;
+        ta.remove();
+        return ok;
     };
 
-    const animateParallax = () => {
-        currentScrollY += (targetScrollY - currentScrollY) * 0.09;
+    if (shareBtn) {
+        shareBtn.addEventListener('click', async () => {
+            const url = window.location.href;
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: 'Shotozakirei | Links',
+                        text: 'Temukan profil dan link resmi dari Shotozakirei.',
+                        url
+                    });
+                    return;
+                } catch (err) {
+                    if (err && err.name === 'AbortError') return;
+                }
+            }
+            try {
+                const ok = await copyText(url);
+                showToast(ok ? 'Link disalin' : 'Gagal menyalin link');
+            } catch (err) {
+                showToast('Gagal menyalin link');
+            }
+        });
+    }
 
-        if (parallaxBg) {
-            parallaxBg.style.transform = `translate3d(${mouseNormX * -10}px, ${currentScrollY * -0.12 + mouseNormY * -10}px, 0)`;
-        }
+    const backdrop = document.getElementById('backdrop');
+    const MAX_TILT = 6;
+    const PRESS_TILT = 3.5;
 
-        if (parallaxParticles) {
-            parallaxParticles.style.transform = `translate3d(${mouseNormX * -18}px, ${currentScrollY * -0.22 + mouseNormY * -18}px, 0)`;
-        }
+    const tiles = Array.from(document.querySelectorAll('[data-tilt]'))
+        .map((el) => ({
+            el,
+            surface: el.querySelector('.surface'),
+            sheen: el.querySelector('.sheen'),
+            depth: parseFloat(el.dataset.depth) || 0.8,
+            w: 1,
+            h: 1,
+            mid: 0,
+            rx: 0, ry: 0, tz: 0, py: 0, sx: 0, sy: 0,
+            tRx: 0, tRy: 0, tTz: 0, tPy: 0, tSx: 0, tSy: 0,
+            last: '',
+            lastSheen: ''
+        }))
+        .filter((t) => t.surface);
 
-        for (const { el, speed } of parallaxItems) {
-            if (!el.dataset.tilting) {
-                el.style.transform = getParallaxTransform(speed);
+    let vh = window.innerHeight;
+    let raf = 0;
+    let lastTime = 0;
+    let lastBg = '';
+
+    const approach = (cur, tgt, k, eps) => {
+        const next = cur + (tgt - cur) * k;
+        return Math.abs(tgt - next) < eps ? tgt : next;
+    };
+
+    const frame = (now) => {
+        raf = 0;
+        const dt = lastTime ? Math.min(64, now - lastTime) : 16.67;
+        lastTime = now;
+        const k = 1 - Math.pow(1 - 0.14, dt / 16.67);
+        const ks = 1 - Math.pow(1 - 0.24, dt / 16.67);
+        const y = window.scrollY;
+        const parallax = !reduce && !fine;
+        let active = false;
+
+        if (backdrop) {
+            const bg = reduce ? '' : `translate3d(0, ${(-Math.min(y * 0.04, vh * 0.05)).toFixed(2)}px, 0)`;
+            if (bg !== lastBg) {
+                backdrop.style.transform = bg;
+                lastBg = bg;
             }
         }
 
-        requestAnimationFrame(animateParallax);
+        for (const t of tiles) {
+            t.tPy = parallax ? clamp(((y + vh / 2) - t.mid) / vh * 12 * t.depth, -10, 10) : 0;
+
+            t.rx = approach(t.rx, t.tRx, k, 0.01);
+            t.ry = approach(t.ry, t.tRy, k, 0.01);
+            t.tz = approach(t.tz, t.tTz, k, 0.02);
+            t.py = approach(t.py, t.tPy, k, 0.02);
+            t.sx = approach(t.sx, t.tSx, ks, 0.2);
+            t.sy = approach(t.sy, t.tSy, ks, 0.2);
+
+            const settled = t.rx === t.tRx && t.ry === t.tRy && t.tz === t.tTz && t.py === t.tPy && t.sx === t.tSx && t.sy === t.tSy;
+            if (!settled) active = true;
+
+            const tilted = t.rx !== 0 || t.ry !== 0 || t.tz !== 0;
+            let tf = '';
+            if (tilted) {
+                tf = `perspective(900px) translate3d(0, ${t.py.toFixed(2)}px, ${t.tz.toFixed(2)}px) rotateX(${t.rx.toFixed(3)}deg) rotateY(${t.ry.toFixed(3)}deg)`;
+            } else if (Math.abs(t.py) > 0.05) {
+                tf = `translate3d(0, ${t.py.toFixed(2)}px, 0)`;
+            }
+            if (tf !== t.last) {
+                t.surface.style.transform = tf;
+                t.last = tf;
+            }
+
+            if (t.sheen) {
+                const sh = `translate3d(${t.sx.toFixed(1)}px, ${t.sy.toFixed(1)}px, 0)`;
+                if (sh !== t.lastSheen) {
+                    t.sheen.style.transform = sh;
+                    t.lastSheen = sh;
+                }
+            }
+
+            t.el.classList.toggle('is-live', !settled || tilted);
+        }
+
+        if (active) raf = requestAnimationFrame(frame);
+        else lastTime = 0;
     };
 
-    requestAnimationFrame(animateParallax);
-}
+    const kick = () => {
+        if (!raf) raf = requestAnimationFrame(frame);
+    };
 
-document.querySelectorAll('.bento-tile').forEach((tile) => {
-    const speed = parseFloat(tile.dataset.parallax) || 0.1;
+    const measure = () => {
+        vh = window.innerHeight;
+        const y = window.scrollY;
+        for (const t of tiles) {
+            const r = t.el.getBoundingClientRect();
+            t.mid = r.top + y + r.height / 2;
+        }
+        kick();
+    };
 
-    if (hasFinePointer && !prefersReducedMotion) {
-        tile.addEventListener('mousemove', (e) => {
-            const rect = tile.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
+    const aim = (t, e, base, lift) => {
+        const r = t.el.getBoundingClientRect();
+        t.w = r.width || 1;
+        t.h = r.height || 1;
+        const x = clamp(e.clientX - r.left, 0, t.w);
+        const y = clamp(e.clientY - r.top, 0, t.h);
+        const strength = base * clamp(220 / Math.max(t.w, t.h), 0.5, 1);
+        const nx = (x / t.w) * 2 - 1;
+        const ny = (y / t.h) * 2 - 1;
+        t.tRy = nx * strength;
+        t.tRx = -ny * strength;
+        t.tTz = lift;
+        t.tSx = x;
+        t.tSy = y;
+    };
 
-            tile.dataset.tilting = '1';
-            tile.style.setProperty('--mouse-x', `${x}px`);
-            tile.style.setProperty('--mouse-y', `${y}px`);
+    const release = (t) => {
+        t.tRx = 0;
+        t.tRy = 0;
+        t.tTz = 0;
+        t.el.classList.remove('is-hover', 'is-pressed');
+        kick();
+    };
 
-            const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -6;
-            const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 6;
-
-            tile.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px) scale(1.015)`;
+    for (const t of tiles) {
+        t.el.addEventListener('pointerenter', (e) => {
+            if (reduce || e.pointerType !== 'mouse') return;
+            aim(t, e, MAX_TILT, 8);
+            t.sx = t.tSx;
+            t.sy = t.tSy;
+            t.el.classList.add('is-hover');
+            kick();
         });
 
-        tile.addEventListener('mouseleave', () => {
-            delete tile.dataset.tilting;
-            const yPos = currentScrollY * -speed;
-            const shift = speed * 16;
-            tile.style.transform = `translate3d(${mouseNormX * shift}px, ${yPos + mouseNormY * shift}px, 0)`;
+        t.el.addEventListener('pointermove', (e) => {
+            if (reduce) return;
+            if (e.pointerType === 'mouse') {
+                if (!t.el.classList.contains('is-hover')) {
+                    t.el.classList.add('is-hover');
+                    t.sx = e.clientX - t.el.getBoundingClientRect().left;
+                    t.sy = e.clientY - t.el.getBoundingClientRect().top;
+                }
+                aim(t, e, MAX_TILT, 8);
+                kick();
+            } else if (t.el.classList.contains('is-pressed')) {
+                aim(t, e, PRESS_TILT, -6);
+                kick();
+            }
         });
+
+        t.el.addEventListener('pointerleave', () => release(t));
+
+        t.el.addEventListener('pointerdown', (e) => {
+            if (reduce || e.pointerType === 'mouse') return;
+            aim(t, e, PRESS_TILT, -6);
+            t.sx = t.tSx;
+            t.sy = t.tSy;
+            t.el.classList.add('is-pressed');
+            kick();
+        });
+
+        const end = (e) => {
+            if (e.pointerType !== 'mouse') release(t);
+        };
+        t.el.addEventListener('pointerup', end);
+        t.el.addEventListener('pointercancel', end);
     }
 
-    if (tile.classList.contains('link-card')) {
-        tile.addEventListener('click', function (e) {
-            const rect = this.getBoundingClientRect();
-            const circle = document.createElement('span');
-            const diameter = Math.max(this.clientWidth, this.clientHeight);
-            const radius = diameter / 2;
+    document.addEventListener('touchstart', () => {}, { passive: true });
+    window.addEventListener('scroll', kick, { passive: true });
 
-            circle.style.width = circle.style.height = `${diameter}px`;
-            circle.style.left = `${e.clientX - rect.left - radius}px`;
-            circle.style.top = `${e.clientY - rect.top - radius}px`;
-            circle.classList.add('ripple');
-
-            this.querySelector('.ripple')?.remove();
-            this.appendChild(circle);
-            circle.addEventListener('animationend', () => circle.remove(), { once: true });
+    let resizeRaf = 0;
+    window.addEventListener('resize', () => {
+        if (resizeRaf) return;
+        resizeRaf = requestAnimationFrame(() => {
+            resizeRaf = 0;
+            measure();
         });
-    }
-});
+    });
 
-document.addEventListener('click', (e) => {
-    if (e.target.closest('.bento-tile, .share-btn')) return;
+    onChange(mqReduce, (e) => {
+        reduce = e.matches;
+        syncVideo();
+        if (reduce) tiles.forEach(release);
+        kick();
+    });
 
-    const drop = document.createElement('div');
-    const icons = ['✦', '✧', '⚡', '★'];
-    drop.textContent = icons[Math.floor(Math.random() * icons.length)];
-    drop.className = 'click-effect';
-    drop.style.left = `${e.clientX - 10}px`;
-    drop.style.top = `${e.clientY - 10}px`;
-    document.body.appendChild(drop);
+    onChange(mqFine, (e) => {
+        fine = e.matches;
+        kick();
+    });
 
-    drop.addEventListener('animationend', () => drop.remove(), { once: true });
-});
+    let revealed = false;
+    const loadingTimer = window.setTimeout(() => {
+        if (!revealed) root.classList.add('is-loading');
+    }, 140);
+
+    const reveal = () => {
+        if (revealed) return;
+        revealed = true;
+        window.clearTimeout(loadingTimer);
+        root.classList.remove('is-loading');
+        root.classList.add('is-ready');
+        window.setTimeout(measure, 900);
+    };
+
+    const waits = [];
+    const avatar = document.querySelector('.avatar');
+    if (document.fonts && document.fonts.ready) waits.push(document.fonts.ready.catch(() => {}));
+    if (avatar && typeof avatar.decode === 'function') waits.push(avatar.decode().catch(() => {}));
+    Promise.all(waits).then(() => requestAnimationFrame(reveal));
+    window.setTimeout(reveal, 1800);
+
+    measure();
+})();
