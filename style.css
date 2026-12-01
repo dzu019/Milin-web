@@ -177,7 +177,7 @@ button {
 .topbar {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
     gap: var(--gap);
 }
 
@@ -506,12 +506,37 @@ button {
     white-space: nowrap;
 }
 
+.hero-meta {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+}
+
 .eyebrow {
-    font-size: 0.6875rem;
+    font-size: 0.72rem;
     font-weight: 600;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--crimson-hi);
+}
+
+.meta-sep {
+    width: 1px;
+    height: 11px;
+    flex: none;
+    background: var(--line-strong);
+}
+
+.hero-clock {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--text-2);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
 }
 
 .hero-name {
@@ -637,10 +662,47 @@ html.is-ready .rise {
     transform: translate3d(2px, -2px, 0);
 }
 
-@media (max-width: 359px) {
+@media (max-width: 420px) {
     :root {
+        --r-card: 22px;
         --pad: 14px;
         --gap: 10px;
+        --h-hero: 196px;
+        --h-wide: 76px;
+        --h-square: 136px;
+    }
+
+    .page {
+        padding: max(16px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+    }
+
+    .avatar {
+        width: 64px;
+        height: 64px;
+    }
+}
+
+@media (max-width: 359px) {
+    :root {
+        --r-card: 20px;
+        --pad: 12px;
+        --gap: 8px;
+        --h-hero: 184px;
+        --h-wide: 72px;
+        --h-square: 128px;
+    }
+
+    .link-title {
+        font-size: 0.9375rem;
+    }
+
+    .link-sub {
+        font-size: 0.75rem;
+    }
+
+    .handle {
+        font-size: 0.7rem;
+        padding: 0 8px;
     }
 }
 

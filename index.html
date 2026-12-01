@@ -36,10 +36,6 @@
 
     <main class="page">
         <header class="topbar rise" style="--i:0">
-            <div class="pill glass">
-                <span class="status-dot" aria-hidden="true"></span>
-                <time class="clock" id="clock">--:--</time>
-            </div>
             <button type="button" class="icon-btn glass" id="share-btn" aria-label="Bagikan halaman">
                 <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
             </button>
@@ -63,7 +59,12 @@
                             <span class="handle">@shotozakirei</span>
                         </div>
                         <div class="hero-foot">
-                            <p class="eyebrow" id="greeting">Selamat pagi</p>
+                            <div class="hero-meta">
+                                <span class="status-dot" aria-hidden="true"></span>
+                                <span class="eyebrow" id="greeting">Selamat pagi</span>
+                                <span class="meta-sep" aria-hidden="true"></span>
+                                <time class="hero-clock" id="clock">--:--</time>
+                            </div>
                             <h1 class="hero-name">Shotozakirei</h1>
                         </div>
                     </div>
